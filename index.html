@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tap to See - Lossless 4-way vertical Image Slicer</title>
+
+    <!-- Primary Meta Tags -->
+    <meta name="title" content="Tap to See - Lossless 4-way vertical Image Slicer">
+    <meta name="description"
+        content="A simple web tool to slice images to vertical 4 slices. Lossless, private, and fast.">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://taptosee.pages.dev/">
+    <meta property="og:title" content="Tap to See - Lossless 4-way vertical Image Slicer">
+    <meta property="og:description"
+        content="A simple web tool to slice images to vertical 4 slices. Lossless, private, and fast.">
+    <meta property="og:image" content="assets/metadata.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://taptosee.pages.dev/">
+    <meta property="twitter:title" content="Tap to See - Lossless 4-way vertical Image Slicer">
+    <meta property="twitter:description"
+        content="A simple web tool to slice images to vertical 4 slices. Lossless, private, and fast.">
+    <meta property="twitter:image" content="assets/metadata.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-glow"></div>
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle Dark/Light Mode">
+        <i class="fa-solid fa-sun"></i>
+    </button>
+
+    <main class="container">
+        <header>
+            <h1>Tap to See</h1>
+            <p>Lossless 4-way vertical Image Slicer</p>
+        </header>
+
+        <section class="upload-section" id="dropArea">
+            <div class="glass-panel input-container">
+                <input type="file" id="imageInput" accept="image/*" class="file-input">
+                <div class="upload-content">
+                    <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h3>Drag & Drop or Click to Upload</h3>
+                    <p>Supports High-Res Images</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="controls hidden" id="controls">
+            <button id="explodeBtn" class="btn secondary">
+                <span class="icon"><i class="fa-solid fa-eye"></i></span> Preview
+            </button>
+            <button id="downloadAllBtn" class="btn primary">
+                <span class="icon"><i class="fa-solid fa-download"></i></span> Download All Slices
+            </button>
+            <button id="downloadZipBtn" class="btn primary">
+                <span class="icon"><i class="fa-solid fa-file-zipper"></i></span> Download Zip
+            </button>
+        </section>
+
+        <section class="preview-section hidden" id="previewArea">
+            <div class="slices-container" id="slicesContainer">
+                <!-- Slices will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <a href="https://x.com/ariestiyansyah" target="_blank" aria-label="X (Twitter)">
+            <i class="fa-brands fa-x-twitter fa-xl"></i>
+        </a>
+        <a href="https://github.com/ariestiyansyah/taptosee" target="_blank" aria-label="GitHub">
+            <i class="fa-brands fa-github fa-xl"></i>
+        </a>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
